@@ -1,0 +1,18 @@
+{
+	"schemaVersion": 1,
+	"id": "flyingswords",
+	"version": "${version}",
+	"name": "Flying Swords",
+	"description": "A sword you can ride and ten swords that fight for you.",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.jetneko33.flyingswords.FlyingSwords"],
+		"client": ["io.github.jetneko33.flyingswords.client.FlyingSwordsClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.0",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

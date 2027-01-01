@@ -1,0 +1,8 @@
+{
+	"key.category.flyingswords.keys": "Flying Swords",
+	"key.flyingswords.ride": "Ride flying sword",
+	"key.flyingswords.swords": "Summon ten swords",
+	"key.flyingswords.barrage": "Sword barrage",
+	"message.flyingswords.no_swords": "Summon your swords first (G).",
+	"message.flyingswords.cooldown": "Barrage ready in %s s."
+}
