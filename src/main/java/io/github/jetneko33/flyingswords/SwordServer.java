@@ -6,12 +6,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.phys.Vec3;
@@ -27,6 +30,9 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 /** All game rules: flight permission, targeting and damage. */
 final class SwordServer {
 	private static final float DAMAGE = 4.0F; // 2 hearts
+	// A damage type of our own, tagged to skip the usual pause between hits.
+	private static final ResourceKey<DamageType> SWORD_DAMAGE =
+			ResourceKey.create(Registries.DAMAGE_TYPE, FlyingSwords.id("sword"));
 	private static final double SLASH_RANGE = 16;
 	private static final double AIM_RANGE = 32;
 	private static final int SLASH_INTERVAL = 5;
@@ -191,8 +197,7 @@ final class SwordServer {
 		ServerLevel level = player.level();
 
 		if (target != null) {
-			target.invulnerableTime = 0; // otherwise hits this close together are ignored
-			target.hurtServer(level, level.damageSources().playerAttack(player), DAMAGE);
+			target.hurtServer(level, level.damageSources().source(SWORD_DAMAGE, player), DAMAGE);
 		}
 
 		StrikePayload payload = new StrikePayload(player.getId(), sword, point.x, point.y, point.z);
