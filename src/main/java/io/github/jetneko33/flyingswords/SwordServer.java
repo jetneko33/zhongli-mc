@@ -16,6 +16,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.phys.Vec3;
 
@@ -172,6 +173,8 @@ final class SwordServer {
 				|| target.distanceTo(player) > AIM_RANGE) {
 			state.focus = null;
 			target = enemiesNear(player, player.position(), SLASH_RANGE).stream()
+					// leave neutral mobs alone unless they are after the player
+					.filter(mob -> !(mob instanceof NeutralMob) || mob.getTarget() == player)
 					.filter(player::hasLineOfSight)
 					.min(Comparator.comparingDouble(player::distanceTo))
 					.orElse(null);
